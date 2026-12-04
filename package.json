@@ -1,6 +1,6 @@
 {
     "name": "mirotalk-admin",
-    "version": "1.1.48",
+    "version": "1.1.49",
     "description": "MiroTalk Admin Dashboard for managing updates of MiroTalk projects",
     "main": "server.js",
     "scripts": {
@@ -31,11 +31,11 @@
         "helmet": "^8.3.0",
         "jsonwebtoken": "^9.0.3",
         "node-pty": "^1.1.0",
-        "nodemailer": "^10.6.2",
+        "nodemailer": "^10.6.3",
         "socket.io": "4.8.4",
         "ssh2": "^1.17.0"
     },
     "devDependencies": {
-        "prettier": "^3.10.1"
+        "prettier": "^3.10.2"
     }
 }

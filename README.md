@@ -14,6 +14,9 @@ Open source self-hosted admin dashboard for managing, monitoring, updating, and 
 
 ## 🚀 Quick Start
 
+> [!TIP]
+> **Recommended for production: [Netcup Root Server](https://www.netcup.com/en/?ref=309627)**. Dedicated CPU cores, plenty of RAM, and fast storage at the best price-to-performance. It's our top pick for running MiroTalk in production.
+
 1. **Clone the Repository and Set Up Backend**
 
     ```bash
