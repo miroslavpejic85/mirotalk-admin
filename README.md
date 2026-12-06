@@ -2,9 +2,9 @@
 
 <h1 align="center">MiroTalk Admin - Self-Hosted WebRTC Platform Management & Monitoring</h1>
 
-<h3 align="center">
-Open source self-hosted admin dashboard for managing, monitoring, updating, and configuring your MiroTalk WebRTC applications and infrastructure.
-</h3>
+<p align="center">
+<strong>Open source self-hosted admin dashboard for managing, monitoring, updating, and configuring your MiroTalk WebRTC applications and infrastructure.</strong>
+</p>
 
 ---
 
