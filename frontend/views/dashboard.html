@@ -33,6 +33,7 @@
                         <option value="mirotalkbro">mirotalk-bro</option>
                         <option value="mirotalkwebrtc">mirotalk-web</option>
                         <option value="callme">mirotalk-cme</option>
+                        <option value="mirotalk-lk">mirotalk-lk</option>
                         <option value="mirotalkadmin">mirotalk-adm</option>
                     </select>
                 </div>
@@ -709,6 +710,7 @@
                                         <option value="bro">MiroTalk BRO</option>
                                         <option value="web">MiroTalk WEB</option>
                                         <option value="cme">MiroTalk CME</option>
+                                        <option value="lk">MiroTalk LK</option>
                                         <option value="coturn">Coturn</option>
                                         <option value="whisper">Whisper</option>
                                     </select>
@@ -752,6 +754,48 @@
                                     </div>
                                     <div id="installation-domain-help" class="form-text">
                                         Required when installing. DNS must point to the managed server.
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="lk-installation-fields" class="installation-product-fields hidden">
+                                <h6 class="panel-title">
+                                    <i class="fas fa-tower-broadcast text-primary"></i> LiveKit settings
+                                </h6>
+                                <div class="row g-3">
+                                    <div class="col-12 col-md-6">
+                                        <label for="installation-lk-livekit-domain" class="form-label"
+                                            >LiveKit Domain</label
+                                        >
+                                        <input
+                                            id="installation-lk-livekit-domain"
+                                            class="form-control installation-input"
+                                            type="text"
+                                            inputmode="url"
+                                            autocomplete="off"
+                                            placeholder="livekit.meet.example.com"
+                                            pattern="(?=.{1,253}$)(?!\x2D)(?:[A-Za-z0-9](?:[A-Za-z0-9\x2D]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}"
+                                            aria-describedby="installation-lk-livekit-domain-help"
+                                        />
+                                        <div id="installation-lk-livekit-domain-help" class="form-text">
+                                            Optional. Defaults to livekit.&lt;domain&gt;. Must differ from the app
+                                            domain and point to the managed server.
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <label for="installation-lk-host-sign-in" class="form-label"
+                                            >Host Sign-in</label
+                                        >
+                                        <select
+                                            id="installation-lk-host-sign-in"
+                                            class="form-select installation-input"
+                                            aria-describedby="installation-lk-host-sign-in-help"
+                                        >
+                                            <option value="y" selected>Required</option>
+                                            <option value="n">Not required</option>
+                                        </select>
+                                        <div id="installation-lk-host-sign-in-help" class="form-text">
+                                            Only signed-in hosts can start meetings. Recommended on public servers.
+                                        </div>
                                     </div>
                                 </div>
                             </div>

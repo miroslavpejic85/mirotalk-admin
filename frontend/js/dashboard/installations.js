@@ -16,6 +16,7 @@
         mirotalkbro: 'bro',
         mirotalkwebrtc: 'web',
         callme: 'cme',
+        'mirotalk-lk': 'lk',
     };
 
     const STATUS_PRESENTATION = {
@@ -154,6 +155,10 @@
 
     function getInstallationAnswers(product) {
         const answers = { domain: $('installation-domain').value.trim() };
+        if (product === 'lk') {
+            answers.livekitDomain = $('installation-lk-livekit-domain').value.trim();
+            answers.hostSignIn = $('installation-lk-host-sign-in').value;
+        }
         if (product === 'coturn') {
             answers.username = $('installation-coturn-username').value.trim();
             answers.password = $('installation-coturn-password').value;
@@ -168,6 +173,7 @@
 
     function validateInstallationFields(product) {
         const fields = [$('installation-domain')];
+        if (product === 'lk') fields.push($('installation-lk-livekit-domain'));
         if (product === 'coturn') {
             fields.push($('installation-coturn-username'), $('installation-coturn-password'));
         }

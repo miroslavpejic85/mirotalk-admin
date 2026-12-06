@@ -18,12 +18,13 @@ const { APP_MANAGE_MODE, SSH_MANAGE_MODE } = config;
 const LOGS_CHUNK_SIZE = 1000;
 const REALTIME_LOGS_CHUNK_SIZE = 300;
 const INSTALLATION_SCRIPT_BASE_URL = 'https://docs.mirotalk.com/scripts';
-const INSTALLATION_PRODUCTS = new Set(['sfu', 'p2p', 'rnd', 'c2c', 'bro', 'web', 'cme', 'coturn', 'whisper']);
+const INSTALLATION_PRODUCTS = new Set(['sfu', 'p2p', 'rnd', 'c2c', 'bro', 'web', 'cme', 'lk', 'coturn', 'whisper']);
 const INSTALLATION_ACTIONS = new Set(['install', 'update', 'uninstall']);
 const DOMAIN_PATTERN = /^(?=.{1,253}$)(?!-)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 const USERNAME_PATTERN = /^[a-z0-9_.-]{1,64}$/i;
 const WHISPER_PROFILES = new Set(['cpu', 'gpu']);
 const WHISPER_MODELS = new Set(['tiny', 'base', 'small', 'medium', 'large-v3']);
+const YES_NO_ANSWERS = new Set(['y', 'n']);
 
 function shellQuote(value) {
     return `'${String(value).replace(/'/g, `'"'"'`)}'`;
@@ -38,6 +39,7 @@ function getInstallationMarkers() {
         bro: config.APP_CONFIG.mirotalkbro.packagePath,
         web: config.APP_CONFIG.mirotalkwebrtc.packagePath,
         cme: config.APP_CONFIG.callme.packagePath,
+        lk: config.APP_CONFIG['mirotalk-lk'].packagePath,
         coturn: config.SERVICE_CONFIG.coturn.markerPath,
         whisper: config.SERVICE_CONFIG.whisper.markerPath,
     };
@@ -51,6 +53,23 @@ const pm2Commands = {
     update: (cfg) => [`cd ${cfg.APP_DEFAULTS.dir}`, 'git pull', 'npm ci', `pm2 restart ${cfg.APP_NAME}`].join(' && '),
 };
 
+const defaultDockerUpdateSteps = [
+    'docker-compose down',
+    'docker-compose pull',
+    'docker image prune -f',
+    'docker-compose up -d',
+];
+
+// Apps whose images are built locally from the repo need a rebuild instead of a plain pull.
+const dockerUpdateSteps = {
+    'mirotalk-lk': [
+        'docker compose pull --ignore-buildable',
+        'docker compose build --pull',
+        'docker compose up -d --remove-orphans',
+        'docker image prune -f',
+    ],
+};
+
 const dockerCommands = {
     restart: (cfg) => `docker restart ${cfg.APP_NAME}`,
     logs: (cfg) => `docker logs --tail ${LOGS_CHUNK_SIZE} ${cfg.APP_NAME}`,
@@ -60,10 +79,7 @@ const dockerCommands = {
         [
             `cd ${cfg.APP_DEFAULTS.dir}`,
             'git pull',
-            'docker-compose down',
-            'docker-compose pull',
-            'docker image prune -f',
-            'docker-compose up -d',
+            ...(dockerUpdateSteps[cfg.APP_NAME] || defaultDockerUpdateSteps),
         ].join(' && '),
 };
 
@@ -131,12 +147,23 @@ function getInstallationInput(product, action, answers = {}) {
     const normalizedAction = String(action).toLowerCase();
     if (!INSTALLATION_PRODUCTS.has(normalizedProduct)) throw new Error('Unsupported installation product');
     if (!INSTALLATION_ACTIONS.has(normalizedAction)) throw new Error('Unsupported installation action');
+    // The LK uninstaller asks for a [y/N] confirmation; the dashboard has already confirmed it.
+    // Its remaining prompts read EOF and fall back to the safe defaults (keep certs and recordings).
+    if (normalizedProduct === 'lk' && normalizedAction === 'uninstall') return 'y\n';
     if (normalizedAction !== 'install') return '';
 
     const domain = validateLine(answers.domain, 'Domain').toLowerCase();
     if (!DOMAIN_PATTERN.test(domain)) throw new Error('A valid domain is required for installation');
 
     const values = [domain];
+    if (normalizedProduct === 'lk') {
+        const livekitDomain = validateLine(answers.livekitDomain, 'LiveKit domain', { required: false }).toLowerCase();
+        if (livekitDomain && !DOMAIN_PATTERN.test(livekitDomain)) throw new Error('LiveKit domain is invalid');
+        if (livekitDomain === domain) throw new Error('The LiveKit domain must be different from the app domain');
+        const hostSignIn = validateLine(answers.hostSignIn || 'y', 'Host sign-in').toLowerCase();
+        if (!YES_NO_ANSWERS.has(hostSignIn)) throw new Error('Host sign-in must be y or n');
+        values.push(livekitDomain, hostSignIn);
+    }
     if (normalizedProduct === 'coturn') {
         const username = validateLine(answers.username, 'Coturn username', { maxLength: 64 });
         if (!USERNAME_PATTERN.test(username)) throw new Error('Coturn username is invalid');

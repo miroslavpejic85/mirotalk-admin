@@ -28,6 +28,7 @@ const MIROTALK_C2C_DIR = process.env.MIROTALK_C2C_DIR || '/root/mirotalkc2c';
 const MIROTALK_BRO_DIR = process.env.MIROTALK_BRO_DIR || '/root/mirotalkbro';
 const MIROTALK_WEB_DIR = process.env.MIROTALK_WEB_DIR || '/root/mirotalkwebrtc';
 const MIROTALK_CME_DIR = process.env.MIROTALK_CME_DIR || '/root/call-me';
+const MIROTALK_LK_DIR = process.env.MIROTALK_LK_DIR || '/root/mirotalk-lk';
 const MIROTALK_ADMIN_DIR = process.env.MIROTALK_ADMIN_DIR || '/root/mirotalk-admin';
 const COTURN_DIR = process.env.COTURN_DIR || '/root/coturn';
 const WHISPER_DIR = process.env.WHISPER_DIR || '/root/whisper';
@@ -84,6 +85,14 @@ const APP_CONFIG = {
         packagePath: `${MIROTALK_CME_DIR}/package.json`,
         config: `${MIROTALK_CME_DIR}/public/config.js`,
         env: `${MIROTALK_CME_DIR}/.env`,
+    }),
+    // Key matches the Docker container / PM2 process name. LK is configured via .env only.
+    'mirotalk-lk': makeConfig({
+        dir: MIROTALK_LK_DIR,
+        packageUrl: 'https://raw.githubusercontent.com/miroslavpejic85/mirotalk-lk/main/package.json',
+        packagePath: `${MIROTALK_LK_DIR}/package.json`,
+        config: '',
+        env: `${MIROTALK_LK_DIR}/.env`,
     }),
     mirotalkadmin: makeConfig({
         dir: MIROTALK_ADMIN_DIR,
