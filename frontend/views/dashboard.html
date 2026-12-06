@@ -701,19 +701,31 @@
                         <div class="installation-form">
                             <div class="row g-4">
                                 <div class="col-12 col-lg-5">
-                                    <label for="installation-product" class="form-label">Product</label>
-                                    <select id="installation-product" class="form-select">
-                                        <option value="sfu">MiroTalk SFU</option>
-                                        <option value="p2p">MiroTalk P2P</option>
-                                        <option value="rnd">MiroTalk RND</option>
-                                        <option value="c2c">MiroTalk C2C</option>
-                                        <option value="bro">MiroTalk BRO</option>
-                                        <option value="web">MiroTalk WEB</option>
-                                        <option value="cme">MiroTalk CME</option>
-                                        <option value="lk">MiroTalk LK</option>
-                                        <option value="coturn">Coturn</option>
-                                        <option value="whisper">Whisper</option>
+                                    <label for="installation-product" class="form-label">Install target</label>
+                                    <select
+                                        id="installation-product"
+                                        class="form-select"
+                                        aria-describedby="installation-product-help"
+                                    >
+                                        <optgroup label="MiroTalk products">
+                                            <option value="sfu">MiroTalk SFU</option>
+                                            <option value="p2p">MiroTalk P2P</option>
+                                            <option value="rnd">MiroTalk RND</option>
+                                            <option value="c2c">MiroTalk C2C</option>
+                                            <option value="bro">MiroTalk BRO</option>
+                                            <option value="web">MiroTalk WEB</option>
+                                            <option value="cme">MiroTalk CME</option>
+                                            <option value="lk">MiroTalk LK</option>
+                                        </optgroup>
+                                        <optgroup label="Companion services">
+                                            <option value="coturn">Coturn</option>
+                                            <option value="whisper">Whisper</option>
+                                        </optgroup>
                                     </select>
+                                    <div id="installation-product-help" class="form-text">
+                                        Independent of the top project selector.
+                                        <span id="installation-product-hint"></span>
+                                    </div>
                                     <div class="installation-status-row">
                                         <span>Status</span>
                                         <span

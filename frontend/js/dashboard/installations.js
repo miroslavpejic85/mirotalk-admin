@@ -45,6 +45,16 @@
         });
         const fields = $(`${product}-installation-fields`);
         if (fields) fields.classList.remove('hidden');
+        updateProductHint(product);
+    }
+
+    function updateProductHint(product) {
+        const hint = $('installation-product-hint');
+        if (!hint) return;
+        const projectSelect = $('project-select');
+        const projectLabel = projectSelect?.selectedOptions[0]?.textContent || '';
+        const projectProduct = PROJECT_PRODUCTS[window.Dashboard.getCurrentProjectName()];
+        hint.textContent = projectLabel && projectProduct !== product ? `Top project: ${projectLabel}.` : '';
     }
 
     async function changeInstallationProduct() {
