@@ -9,7 +9,7 @@
  * @module middleware/rateLimiter
  */
 
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 
 const utils = require('../utils');
 const { getIP } = utils;
