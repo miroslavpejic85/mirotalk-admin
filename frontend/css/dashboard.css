@@ -392,3 +392,46 @@
         margin: var(--space-3) var(--space-3) 0;
     }
 }
+
+/* =====================================================================
+   FEATURE POLICY
+   ===================================================================== */
+.policy-list {
+    display: grid;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.policy-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-3) var(--space-5);
+}
+
+.policy-row + .policy-row {
+    border-top: 1px solid var(--border-color);
+}
+
+.policy-row .form-label {
+    margin-bottom: 0;
+}
+
+.policy-row .policy-key {
+    margin-left: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    overflow-wrap: anywhere;
+}
+
+.policy-row .form-text {
+    margin-top: 2px;
+}
+
+@media (max-width: 600px) {
+    .policy-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-2);
+    }
+}

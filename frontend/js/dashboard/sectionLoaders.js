@@ -17,6 +17,7 @@
         server: window.Dashboard.checkServerUpdate,
         status: window.Dashboard.loadStatus,
         env: window.Dashboard.loadEnv,
+        policy: window.Dashboard.loadPolicy,
         config: window.Dashboard.loadConfig,
         logs: window.Dashboard.loadLogs,
         instance: window.Dashboard.checkVersion,

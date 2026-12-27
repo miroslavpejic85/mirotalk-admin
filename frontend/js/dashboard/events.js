@@ -77,6 +77,11 @@
             },
             {
                 type: 'click',
+                id: 'menu-policy',
+                handler: () => window.Dashboard.showSection('policy'),
+            },
+            {
+                type: 'click',
                 id: 'menu-config',
                 handler: () => window.Dashboard.showSection('config'),
             },
@@ -141,6 +146,21 @@
                 handler: window.Dashboard.syncEnvTemplate,
             },
             { type: 'click', id: 'env-save-btn', handler: window.Dashboard.saveEnv },
+            {
+                type: 'click',
+                id: 'policy-reload-btn',
+                handler: window.Dashboard.loadPolicy,
+            },
+            {
+                type: 'click',
+                id: 'policy-reset-btn',
+                handler: window.Dashboard.resetPolicy,
+            },
+            {
+                type: 'click',
+                id: 'policy-save-btn',
+                handler: window.Dashboard.savePolicy,
+            },
             {
                 type: 'click',
                 id: 'config-reload-btn',

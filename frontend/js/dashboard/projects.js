@@ -105,6 +105,9 @@
                             case 'env':
                                 await window.Dashboard.loadEnv();
                                 break;
+                            case 'policy':
+                                await window.Dashboard.loadPolicy();
+                                break;
                             case 'config':
                                 await window.Dashboard.loadConfig();
                                 break;

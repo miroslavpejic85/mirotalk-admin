@@ -97,6 +97,10 @@
                 <span class="menu-icon"><i class="fas fa-database"></i></span>
                 <span class="menu-text">Environment</span>
             </button>
+            <button type="button" class="menu-item" id="menu-policy" title="Feature Policy">
+                <span class="menu-icon"><i class="fas fa-user-lock"></i></span>
+                <span class="menu-text">Feature Policy</span>
+            </button>
             <button type="button" class="menu-item" id="menu-config" title="Configuration">
                 <span class="menu-icon"><i class="fas fa-cogs"></i></span>
                 <span class="menu-text">Configuration</span>
@@ -461,6 +465,61 @@
                             </div>
                         </div>
                         <div id="env-editor" class="editor-shell"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Policy Section -->
+            <div id="policy-section" class="hidden">
+                <div class="card section-card">
+                    <div class="card-header section-header">
+                        <div class="section-heading">
+                            <span class="icon-chip" aria-hidden="true"><i class="fas fa-user-lock"></i></span>
+                            <div>
+                                <h4>Feature Policy</h4>
+                                <p class="section-subtitle">
+                                    Lock what hosts can choose for their guests, in every room of the selected project.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="section-actions">
+                            <button id="policy-reload-btn" class="btn btn-secondary" type="button">
+                                <i class="fas fa-sync-alt"></i> Reload
+                            </button>
+                            <button
+                                id="policy-reset-btn"
+                                class="btn btn-secondary"
+                                type="button"
+                                title="Set every feature to Host decides, applied when you save"
+                            >
+                                <i class="fas fa-rotate-left"></i> Unlock all
+                            </button>
+                            <button id="policy-save-btn" class="btn btn-primary" type="button">
+                                <i class="fas fa-save"></i> Save Policy
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="policy-empty" class="alert alert-info d-none" role="status">
+                            <span class="alert-icon"><i class="fas fa-info-circle"></i></span>
+                            <div>
+                                <strong>Not available for this project.</strong> The installed version has no feature
+                                policy. Select MiroTalk SFU or P2P, or update them to the latest version.
+                            </div>
+                        </div>
+                        <div id="policy-content" class="d-none">
+                            <div class="alert alert-info">
+                                <span class="alert-icon"><i class="fas fa-info-circle"></i></span>
+                                <div>
+                                    <strong>Host decides</strong>: chosen in each room.
+                                    <strong>Always on for guests</strong> and <strong>Presenters only</strong>: locked,
+                                    hosts can't change them. <strong>Off for everyone</strong>: presenters included. An
+                                    instance restart is needed to apply the changes.
+                                </div>
+                            </div>
+                            <p id="policy-summary" class="eyebrow" role="status"></p>
+                            <div id="policy-list" class="policy-list"></div>
+                        </div>
                     </div>
                 </div>
             </div>
