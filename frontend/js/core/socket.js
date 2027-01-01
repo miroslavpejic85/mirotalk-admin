@@ -4,7 +4,7 @@
 const socket = io({ transports: ['websocket'] });
 
 /**
- * Append text to a <pre> element and scroll to bottom.
+ * Append text to a <pre> element, following the output unless the user scrolled up to read.
  * @param {string} id - The element ID of the <pre> element.
  * @param {string} text - The text to append.
  * @param {boolean} [highlight=false] - Whether to highlight syntax using highlight.js.
@@ -12,10 +12,12 @@ const socket = io({ transports: ['websocket'] });
 function appendToPre(id, text, highlight = false) {
     const pre = $(id);
     if (pre) {
+        // The scroll container is either the <pre> itself or its wrapper
+        const following = [pre, pre.parentElement].filter(
+            (el) => el.scrollHeight - el.scrollTop - el.clientHeight < 40
+        );
         pre.textContent += text;
-        // Follow the output whether the <pre> itself or its wrapper is the scroll container
-        pre.scrollTop = pre.scrollHeight;
-        pre.parentElement.scrollTop = pre.parentElement.scrollHeight;
+        following.forEach((el) => (el.scrollTop = el.scrollHeight));
         if (highlight) hljs.highlightElement(pre);
     }
 }
@@ -73,6 +75,7 @@ socket.on('installationDone', (code) => {
  */
 socket.on('logsOutput', (data) => {
     appendToPre('logs', stripAnsiCodes(data), true);
+    if ($('log-search')?.value.trim()) window.Dashboard.searchLogs({ scrollToMatch: false });
 });
 
 /**

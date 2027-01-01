@@ -49,10 +49,11 @@ function highlightSearchTerm(logs, searchTerm) {
     if (!searchTerm) return escapeHtml(logs);
     // Escape the search term to prevent regex injection
     const escapedTerm = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp(`(${escapedTerm})`, 'gi');
-    // Escape HTML first, then highlight
-    const escapedLogs = escapeHtml(logs);
-    return escapedLogs.replace(regex, '<span class="highlight">$1</span>');
+    // Split first, then escape each part: odd parts are the matches
+    return logs
+        .split(new RegExp(`(${escapedTerm})`, 'gi'))
+        .map((part, i) => (i % 2 ? `<span class="highlight">${escapeHtml(part)}</span>` : escapeHtml(part)))
+        .join('');
 }
 
 /**
@@ -129,7 +130,15 @@ function showToast(message, type = 'success') {
     };
     toastEl.querySelector('.app-toast-close').addEventListener('click', dismiss);
     container.appendChild(toastEl);
-    setTimeout(dismiss, 5000);
+
+    // Errors stay longer, and no toast leaves while it is being read
+    const duration = variant === 'danger' ? 8000 : 5000;
+    let timer = setTimeout(dismiss, duration);
+    toastEl.addEventListener('mouseenter', () => clearTimeout(timer));
+    toastEl.addEventListener('mouseleave', () => {
+        clearTimeout(timer);
+        timer = setTimeout(dismiss, duration);
+    });
 }
 
 /**

@@ -34,7 +34,7 @@
 }
 
 .cm-s-mirotalk-dark .CodeMirror-linenumber {
-    color: #4a4a58;
+    color: #82829a;
     padding: 0 8px 0 4px;
     font-size: 0.75rem;
 }
@@ -53,7 +53,7 @@
 }
 
 .cm-s-mirotalk-dark .CodeMirror-activeline-gutter .CodeMirror-linenumber {
-    color: #9a9aa8;
+    color: #d4d4d8;
 }
 
 /* Matching brackets */
@@ -76,7 +76,7 @@
 
 /* Comments */
 .cm-s-mirotalk-dark span.cm-comment {
-    color: #5f5f6e;
+    color: #8e8ea6;
     font-style: italic;
 }
 

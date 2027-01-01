@@ -127,7 +127,7 @@
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-microchip"></i></span>
                             <div>
-                                <h4>System Info</h4>
+                                <h1 class="section-title">System Info</h1>
                                 <p class="section-subtitle">
                                     Hardware, operating system, dependencies, and network of the managed server.
                                 </p>
@@ -196,12 +196,12 @@
                             >
                                 <div class="info-grid">
                                     <section class="panel info-card">
-                                        <h6 class="panel-title">
+                                        <h2 class="panel-title">
                                             <span class="icon-chip icon-chip-sm" aria-hidden="true"
                                                 ><i class="fas fa-desktop"></i
                                             ></span>
                                             Operating System
-                                        </h6>
+                                        </h2>
                                         <dl class="info-list">
                                             <div>
                                                 <dt>Type</dt>
@@ -214,12 +214,12 @@
                                         </dl>
                                     </section>
                                     <section class="panel info-card">
-                                        <h6 class="panel-title">
+                                        <h2 class="panel-title">
                                             <span class="icon-chip icon-chip-sm" aria-hidden="true"
                                                 ><i class="fas fa-microchip"></i
                                             ></span>
                                             CPU
-                                        </h6>
+                                        </h2>
                                         <dl class="info-list">
                                             <div>
                                                 <dt>Model</dt>
@@ -232,12 +232,12 @@
                                         </dl>
                                     </section>
                                     <section class="panel info-card">
-                                        <h6 class="panel-title">
+                                        <h2 class="panel-title">
                                             <span class="icon-chip icon-chip-sm" aria-hidden="true"
                                                 ><i class="fas fa-memory"></i
                                             ></span>
                                             Memory
-                                        </h6>
+                                        </h2>
                                         <dl class="info-list">
                                             <div>
                                                 <dt>Total</dt>
@@ -254,12 +254,12 @@
                                         </dl>
                                     </section>
                                     <section class="panel info-card">
-                                        <h6 class="panel-title">
+                                        <h2 class="panel-title">
                                             <span class="icon-chip icon-chip-sm" aria-hidden="true"
                                                 ><i class="fas fa-hdd"></i
                                             ></span>
                                             Disk
-                                        </h6>
+                                        </h2>
                                         <dl class="info-list">
                                             <div>
                                                 <dt>Total</dt>
@@ -276,16 +276,24 @@
                                         </dl>
                                     </section>
                                     <section class="panel info-card">
-                                        <h6 class="panel-title">
+                                        <h2 class="panel-title">
                                             <span class="icon-chip icon-chip-sm" aria-hidden="true"
                                                 ><i class="fas fa-tachometer-alt"></i
                                             ></span>
                                             Load Average
-                                        </h6>
+                                        </h2>
                                         <dl class="info-list">
                                             <div>
-                                                <dt>Load</dt>
-                                                <dd><span id="sys-load"></span></dd>
+                                                <dt>Last 1 min</dt>
+                                                <dd><span id="sys-load-1"></span></dd>
+                                            </div>
+                                            <div>
+                                                <dt>Last 5 min</dt>
+                                                <dd><span id="sys-load-5"></span></dd>
+                                            </div>
+                                            <div>
+                                                <dt>Last 15 min</dt>
+                                                <dd><span id="sys-load-15"></span></dd>
                                             </div>
                                         </dl>
                                         <p id="sys-load-descr" class="info-note">
@@ -294,12 +302,12 @@
                                         </p>
                                     </section>
                                     <section class="panel info-card">
-                                        <h6 class="panel-title">
+                                        <h2 class="panel-title">
                                             <span class="icon-chip icon-chip-sm" aria-hidden="true"
                                                 ><i class="fas fa-clock"></i
                                             ></span>
                                             System Clock
-                                        </h6>
+                                        </h2>
                                         <dl class="info-list">
                                             <div>
                                                 <dt>Time</dt>
@@ -321,12 +329,12 @@
                                 aria-labelledby="dependencies-tab"
                             >
                                 <section class="panel panel-flush">
-                                    <h6 class="panel-title">
+                                    <h2 class="panel-title">
                                         <span class="icon-chip icon-chip-sm" aria-hidden="true"
                                             ><i class="fas fa-cubes"></i
                                         ></span>
                                         Dependencies
-                                    </h6>
+                                    </h2>
                                     <div class="table-responsive">
                                         <table class="table table-hover">
                                             <thead>
@@ -346,12 +354,12 @@
                             <!-- Network Tab -->
                             <div class="tab-pane fade" id="network" role="tabpanel" aria-labelledby="network-tab">
                                 <section class="panel panel-flush">
-                                    <h6 class="panel-title">
+                                    <h2 class="panel-title">
                                         <span class="icon-chip icon-chip-sm" aria-hidden="true"
                                             ><i class="fas fa-network-wired"></i
                                         ></span>
                                         Network Interfaces
-                                    </h6>
+                                    </h2>
                                     <div class="table-responsive">
                                         <table class="table table-hover">
                                             <thead>
@@ -375,13 +383,13 @@
             </div>
 
             <!-- Server Section -->
-            <div id="server-section" class="hidden">
+            <div id="server-section" class="section-fill hidden">
                 <div class="card section-card">
                     <div class="card-header section-header">
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-server"></i></span>
                             <div>
-                                <h4>Server</h4>
+                                <h1 class="section-title">Server</h1>
                                 <p class="section-subtitle">
                                     Apply operating system updates or reboot the managed server.
                                 </p>
@@ -416,6 +424,9 @@
                         <pre
                             id="server-logs"
                             class="console language-javascript"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Server update output"
                             data-placeholder="Server update output will appear here."
                         ></pre>
                     </div>
@@ -423,16 +434,21 @@
             </div>
 
             <!-- Environment Section -->
-            <div id="env-section" class="hidden">
+            <div id="env-section" class="section-fill hidden">
                 <div class="card section-card">
                     <div class="card-header section-header">
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-database"></i></span>
                             <div>
-                                <h4>Environment</h4>
+                                <div class="section-title-row">
+                                    <h1 class="section-title">Environment</h1>
+                                    <span id="env-unsaved" class="badge bg-warning" role="status"></span>
+                                </div>
                                 <p class="section-subtitle">
-                                    Edit the <code>.env</code> file of the selected project. Press <kbd>Ctrl</kbd> /
-                                    <kbd>⌘</kbd> + <kbd>S</kbd> to save.
+                                    Edit the <code>.env</code> file of the selected project.
+                                    <span class="shortcut-hint"
+                                        >Press <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>S</kbd> to save.</span
+                                    >
                                 </p>
                             </div>
                         </div>
@@ -476,7 +492,10 @@
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-user-lock"></i></span>
                             <div>
-                                <h4>Feature Policy</h4>
+                                <div class="section-title-row">
+                                    <h1 class="section-title">Feature Policy</h1>
+                                    <span id="policy-unsaved" class="badge bg-warning" role="status"></span>
+                                </div>
                                 <p class="section-subtitle">
                                     Lock what hosts can choose for their guests, in every room of the selected project.
                                 </p>
@@ -525,16 +544,21 @@
             </div>
 
             <!-- Configuration Section -->
-            <div id="config-section" class="hidden">
+            <div id="config-section" class="section-fill hidden">
                 <div class="card section-card">
                     <div class="card-header section-header">
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-cogs"></i></span>
                             <div>
-                                <h4>Configuration</h4>
+                                <div class="section-title-row">
+                                    <h1 class="section-title">Configuration</h1>
+                                    <span id="config-unsaved" class="badge bg-warning" role="status"></span>
+                                </div>
                                 <p class="section-subtitle">
-                                    Edit the configuration file of the selected project. Press <kbd>Ctrl</kbd> /
-                                    <kbd>⌘</kbd> + <kbd>S</kbd> to save.
+                                    Edit the configuration file of the selected project.
+                                    <span class="shortcut-hint"
+                                        >Press <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>S</kbd> to save.</span
+                                    >
                                 </p>
                             </div>
                         </div>
@@ -572,13 +596,13 @@
             </div>
 
             <!-- Logs Section -->
-            <div id="logs-section" class="hidden">
+            <div id="logs-section" class="section-fill hidden">
                 <div class="card section-card">
                     <div class="card-header section-header">
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-file-alt"></i></span>
                             <div>
-                                <h4>Logs</h4>
+                                <h1 class="section-title">Logs</h1>
                                 <p class="section-subtitle">
                                     Inspect, search, or stream the logs of the selected project.
                                 </p>
@@ -608,6 +632,7 @@
                                     Search
                                 </button>
                             </div>
+                            <span id="log-search-count" class="log-search-count" role="status"></span>
                             <div class="form-check form-switch log-realtime-toggle">
                                 <input class="form-check-input" type="checkbox" role="switch" id="auto-log-switch" />
                                 <label class="form-check-label" for="auto-log-switch">
@@ -618,6 +643,9 @@
                         <pre
                             id="logs"
                             class="console language-javascript"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Project logs"
                             data-placeholder="No logs to display. Click Refresh or enable Real time."
                         ></pre>
                     </div>
@@ -631,7 +659,7 @@
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-heartbeat"></i></span>
                             <div>
-                                <h4>Instance Status</h4>
+                                <h1 class="section-title">Instance Status</h1>
                                 <p class="section-subtitle">Current health and lifecycle of the selected project.</p>
                             </div>
                         </div>
@@ -644,7 +672,7 @@
                     <div class="card-body">
                         <div class="stat-grid">
                             <div class="stat-card">
-                                <span class="icon-chip is-danger" aria-hidden="true"
+                                <span id="status-icon" class="icon-chip" aria-hidden="true"
                                     ><i class="fas fa-heartbeat"></i
                                 ></span>
                                 <div class="stat-body">
@@ -689,7 +717,7 @@
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-arrow-up"></i></span>
                             <div>
-                                <h4>Update Instance</h4>
+                                <h1 class="section-title">Update Instance</h1>
                                 <p class="section-subtitle">
                                     Check for a newer release of the selected project, update, or restart it.
                                 </p>
@@ -728,7 +756,13 @@
                                 </div>
                             </dl>
                         </div>
-                        <div id="update-realtime-logs" class="console hidden">
+                        <div
+                            id="update-realtime-logs"
+                            class="console hidden"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Instance update output"
+                        >
                             <pre id="update-realtime-logs-pre" class="language-javascript"></pre>
                         </div>
                     </div>
@@ -742,7 +776,7 @@
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-download"></i></span>
                             <div>
-                                <h4>Installations</h4>
+                                <h1 class="section-title">Installations</h1>
                                 <p class="section-subtitle">
                                     Install, update, or remove MiroTalk products and companion services.
                                 </p>
@@ -829,9 +863,9 @@
                                 </div>
                             </div>
                             <div id="lk-installation-fields" class="installation-product-fields hidden">
-                                <h6 class="panel-title">
+                                <h2 class="panel-title">
                                     <i class="fas fa-tower-broadcast text-primary"></i> LiveKit settings
-                                </h6>
+                                </h2>
                                 <div class="row g-3">
                                     <div class="col-12 col-md-6">
                                         <label for="installation-lk-livekit-domain" class="form-label"
@@ -871,9 +905,9 @@
                                 </div>
                             </div>
                             <div id="coturn-installation-fields" class="installation-product-fields hidden">
-                                <h6 class="panel-title">
+                                <h2 class="panel-title">
                                     <i class="fas fa-route text-primary"></i> TURN server settings
-                                </h6>
+                                </h2>
                                 <div class="row g-3">
                                     <div class="col-12 col-md-6">
                                         <label for="installation-coturn-username" class="form-label"
@@ -937,9 +971,9 @@
                                 </div>
                             </div>
                             <div id="whisper-installation-fields" class="installation-product-fields hidden">
-                                <h6 class="panel-title">
+                                <h2 class="panel-title">
                                     <i class="fas fa-microphone text-primary"></i> Whisper settings
-                                </h6>
+                                </h2>
                                 <div class="row g-3">
                                     <div class="col-12">
                                         <label for="installation-whisper-api-key" class="form-label"
@@ -1015,7 +1049,13 @@
                                 </span>
                             </div>
                         </div>
-                        <div id="installation-output-container" class="command-output console hidden">
+                        <div
+                            id="installation-output-container"
+                            class="command-output console hidden"
+                            tabindex="0"
+                            role="region"
+                            aria-label="Installation output"
+                        >
                             <pre id="installation-output"></pre>
                         </div>
                     </div>
@@ -1023,33 +1063,33 @@
             </div>
 
             <!-- Terminal Section -->
-            <div id="terminal-section" class="hidden">
+            <div id="terminal-section" class="section-fill hidden">
                 <div class="card section-card">
                     <div class="card-header section-header">
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-terminal"></i></span>
                             <div>
-                                <h4>Terminal</h4>
+                                <h1 class="section-title">Terminal</h1>
                                 <p class="section-subtitle">Interactive shell session on the managed server.</p>
                             </div>
                         </div>
                     </div>
                     <div class="card-body">
                         <div class="terminal-frame">
-                            <div id="terminal-container" tabindex="0" aria-label="Server terminal"></div>
+                            <div id="terminal-container" tabindex="0" role="group" aria-label="Server terminal"></div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Self-Hosting Section -->
-            <div id="self-hosting-section" class="hidden">
+            <div id="self-hosting-section" class="section-fill hidden">
                 <div class="card section-card">
                     <div class="card-header section-header">
                         <div class="section-heading">
                             <span class="icon-chip" aria-hidden="true"><i class="fas fa-book"></i></span>
                             <div>
-                                <h4>Self-Hosting</h4>
+                                <h1 class="section-title">Self-Hosting</h1>
                                 <p class="section-subtitle">
                                     Automated scripts to deploy any MiroTalk project quickly.
                                 </p>
@@ -1082,6 +1122,7 @@
                                 id="self-hosting-iframe"
                                 src="https://docs.mirotalk.com/scripts/about/"
                                 title="MiroTalk Self-Hosting Documentation"
+                                loading="lazy"
                             ></iframe>
                         </div>
                     </div>

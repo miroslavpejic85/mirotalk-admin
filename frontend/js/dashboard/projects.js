@@ -86,6 +86,12 @@
 
             select.onchange = async function () {
                 const appName = select.value;
+                if (!(await window.Dashboard.confirmDiscardChanges())) {
+                    select.value = getCurrentProjectName();
+                    return;
+                }
+                // The stream belongs to the previous project
+                const wasLive = window.Dashboard.setAutoLogs(false);
                 localStorage.setItem('mirotalk_admin_project', appName);
                 sessionStorage.setItem('currentAppName', appName);
                 showLoader();
@@ -113,6 +119,7 @@
                                 break;
                             case 'logs':
                                 await window.Dashboard.loadLogs();
+                                window.Dashboard.setAutoLogs(wasLive);
                                 break;
                             case 'status':
                                 await window.Dashboard.loadStatus();

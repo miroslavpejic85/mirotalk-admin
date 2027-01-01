@@ -3,8 +3,8 @@
    ===================================================================== */
 #dashboard-toast {
     position: fixed;
-    right: var(--space-5);
-    bottom: var(--space-5);
+    right: calc(var(--space-5) + var(--safe-right));
+    bottom: calc(var(--space-5) + var(--safe-bottom));
     z-index: 2100;
     display: flex;
     flex-direction: column;
@@ -55,8 +55,9 @@
 
 .app-toast-close {
     flex: 0 0 auto;
-    width: 24px;
-    height: 24px;
+    width: 32px;
+    height: 32px;
+    margin: -5px -4px -5px 0;
     padding: 0;
     border: 0;
     border-radius: var(--radius-sm);
@@ -86,6 +87,14 @@
     --toast-color: var(--accent);
 }
 
+@media (pointer: coarse) {
+    .app-toast-close {
+        width: 44px;
+        height: 44px;
+        margin: -11px -8px -11px 0;
+    }
+}
+
 @keyframes toast-in {
     from {
         opacity: 0;
@@ -100,7 +109,7 @@
 @media (max-width: 576px) {
     #dashboard-toast {
         right: var(--space-3);
-        bottom: var(--space-3);
+        bottom: calc(var(--space-3) + var(--safe-bottom));
         left: var(--space-3);
         width: auto;
     }

@@ -87,6 +87,7 @@
         }
 
         $('installation-coturn-password').value = password.join('');
+        $('installation-coturn-password').classList.remove('is-invalid');
         showToast('Secure TURN password generated.', 'info');
     }
 
@@ -189,6 +190,8 @@
         }
         return fields.every((field) => {
             if (field.checkValidity()) return true;
+            field.classList.add('is-invalid');
+            field.addEventListener('input', () => field.classList.remove('is-invalid'), { once: true });
             field.reportValidity();
             return false;
         });

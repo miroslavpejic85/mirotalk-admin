@@ -24,8 +24,11 @@
 
     function closeMobileSidebar() {
         if (!mobileNavigation.matches) return;
-        $('sidebar').classList.add('hidden');
+        const sidebar = $('sidebar');
+        const hadFocus = sidebar.contains(document.activeElement);
+        sidebar.classList.add('hidden');
         updateSidebarControls(false);
+        if (hadFocus) $('sidebar-toggle-btn').focus();
     }
 
     /**
@@ -45,13 +48,14 @@
         if (menuEl) {
             menuEl.classList.add('active');
             menuEl.setAttribute('aria-current', 'page');
-            $('current-section-label').textContent = menuEl.querySelector('.menu-text').textContent;
+            const sectionName = menuEl.querySelector('.menu-text').textContent;
+            $('current-section-label').textContent = sectionName;
+            document.title = `${sectionName} · MiroTalk Admin`;
         }
+        window.scrollTo(0, 0);
         sessionStorage.setItem('mirotalk_admin_section', sectionId);
         closeMobileSidebar();
-        if (sectionId !== 'logs') {
-            if ($('auto-log-switch')) $('auto-log-switch').checked = false;
-        }
+        if (sectionId !== 'logs') window.Dashboard.setAutoLogs(false);
     }
 
     /**
@@ -61,7 +65,9 @@
         const sidebar = $('sidebar');
         if (mobileNavigation.matches) {
             sidebar.classList.toggle('hidden');
-            updateSidebarControls(!sidebar.classList.contains('hidden'));
+            const isOpen = !sidebar.classList.contains('hidden');
+            updateSidebarControls(isOpen);
+            if (isOpen) (sidebar.querySelector('.menu-item.active') || sidebar.querySelector('.menu-item')).focus();
             return;
         }
         sidebar.classList.toggle('collapsed');

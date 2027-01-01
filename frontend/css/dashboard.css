@@ -1,12 +1,15 @@
 /* =====================================================================
    SECTION-SPECIFIC STYLES
-   Sizing for full-height tools is derived from the viewport minus the
-   app header, the section header, and the content padding.
    ===================================================================== */
-:root {
-    --section-chrome: 212px;
-    --workspace-height: calc(100vh - var(--header-height) - var(--section-chrome));
-    --workspace-height: calc(100dvh - var(--header-height) - var(--section-chrome));
+
+/* Full-height tools: they grow inside .section-fill (see layout.css) and scroll on their own */
+.editor-shell,
+#logs,
+#server-logs,
+.terminal-frame,
+#self-hosting-frame-container {
+    flex: 1 1 0;
+    min-height: var(--workspace-min-height);
 }
 
 /* ===== SYSTEM ===== */
@@ -44,15 +47,17 @@
 
 /* ===== EDITORS ===== */
 .editor-shell {
+    position: relative;
     overflow: hidden;
     border: 1px solid var(--border-terminal);
     border-radius: var(--radius-md);
     background: #1a1a23;
 }
 
-.CodeMirror {
-    width: 100%;
-    height: max(360px, var(--workspace-height));
+.editor-shell .CodeMirror {
+    position: absolute;
+    inset: 0;
+    height: auto;
     border: 0;
     border-radius: 0;
     font-size: var(--text-sm);
@@ -80,21 +85,18 @@
 }
 
 /* ===== LOGS ===== */
-#logs,
-#server-logs {
-    height: max(320px, var(--workspace-height));
-}
-
-#logs {
-    height: max(320px, calc(var(--workspace-height) - 54px));
-}
-
-#server-logs {
-    height: max(280px, calc(var(--workspace-height) - 110px));
-}
-
 .log-search-group {
     max-width: 420px;
+}
+
+.log-search-count {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+}
+
+.log-search-count:empty {
+    display: none;
 }
 
 .log-realtime-toggle {
@@ -102,7 +104,7 @@
     align-items: center;
     gap: var(--space-2);
     min-height: var(--control-height);
-    margin: 0;
+    margin: 0 0 0 auto;
     padding: 0 var(--space-3);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
@@ -121,6 +123,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+    align-self: stretch;
     font-size: var(--text-sm);
     font-weight: 500;
     white-space: nowrap;
@@ -150,7 +153,7 @@
 
 /* ===== UPDATES ===== */
 #update-realtime-logs {
-    max-height: max(280px, calc(var(--workspace-height) - 200px));
+    max-height: var(--output-max-height);
     margin-top: var(--space-4);
 }
 
@@ -171,9 +174,8 @@
 }
 
 .installation-status-refresh {
-    width: 28px;
-    min-width: 28px;
-    min-height: 28px;
+    width: var(--control-height-sm);
+    min-width: var(--control-height-sm);
     padding: 0;
     border-radius: var(--radius-sm);
     color: var(--text-muted);
@@ -196,8 +198,8 @@
 }
 
 #installations-section .installation-password-control {
-    flex: 0 0 42px;
-    width: 42px;
+    flex: 0 0 var(--control-height);
+    width: var(--control-height);
     border-color: var(--border-strong);
     background: var(--bg-input);
 }
@@ -219,7 +221,7 @@
 
 .command-output {
     min-height: 18rem;
-    max-height: max(320px, calc(var(--workspace-height) - 120px));
+    max-height: var(--output-max-height);
     margin-top: var(--space-5);
 }
 
@@ -230,7 +232,7 @@
 
 /* The frame owns padding/border so the container measures only the usable terminal area */
 .terminal-frame {
-    height: max(320px, calc(var(--workspace-height) + 24px));
+    position: relative;
     padding: var(--space-3);
     border: 1px solid var(--border-terminal);
     border-radius: var(--radius-md);
@@ -242,8 +244,8 @@
 }
 
 #terminal-container {
-    width: 100% !important;
-    height: 100% !important;
+    position: absolute;
+    inset: var(--space-3);
     padding: 0;
     overflow: hidden;
     background: var(--bg-terminal);
@@ -264,7 +266,6 @@
 
 #self-hosting-frame-container {
     position: relative;
-    height: max(560px, calc(var(--workspace-height) - 40px));
     margin: var(--space-4);
     overflow: hidden;
     border: 1px solid var(--border-color);
@@ -284,10 +285,6 @@
    RESPONSIVE
    ===================================================================== */
 @media (max-width: 768px) {
-    :root {
-        --section-chrome: 228px;
-    }
-
     .card {
         --bs-card-cap-padding-x: var(--space-4);
         --bs-card-cap-padding-y: var(--space-4);
@@ -295,7 +292,6 @@
         --bs-card-spacer-y: var(--space-4);
     }
 
-    .section-heading h4,
     .section-title {
         font-size: var(--text-lg);
     }
@@ -309,12 +305,28 @@
         flex: 1 1 auto;
     }
 
-    .info-grid {
-        grid-template-columns: 1fr;
+    /* A lone action fits next to the title instead of taking a row */
+    .section-header:has(.section-actions > :only-child) {
+        flex-wrap: nowrap;
+        align-items: flex-start;
     }
 
-    .panel {
+    .section-actions:has(> :only-child) {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-3);
+    }
+
+    .panel:not(.panel-flush) {
         padding: var(--space-4);
+    }
+
+    .panel-flush > .panel-title {
+        padding: var(--space-3);
     }
 
     .table thead th,
@@ -330,21 +342,23 @@
         width: 100%;
         margin-left: 0;
     }
+}
 
-    /* Avoid iOS zoom-on-focus */
+/* Avoid iOS zoom-on-focus */
+@media (max-width: 768px), (pointer: coarse) {
     .form-control,
-    .form-select {
+    .form-select:not(#project-select) {
         font-size: 16px;
-    }
-
-    #project-select {
-        font-size: var(--text-base);
     }
 }
 
 @media (max-width: 576px) {
-    :root {
-        --section-chrome: 260px;
+    .section-heading {
+        flex-basis: 0;
+    }
+
+    .section-header:not(:has(.section-actions > :only-child)) .section-heading {
+        flex-basis: 100%;
     }
 
     .section-heading .icon-chip {
@@ -358,13 +372,50 @@
     .section-actions > .btn,
     .toolbar > .btn,
     .installation-actions > .btn {
+        --bs-btn-padding-x: 0.5rem;
         flex: 1 1 calc(50% - var(--space-2));
+    }
+
+    .section-actions > :only-child {
+        --bs-btn-padding-x: 0.875rem;
     }
 
     .status-panel .info-list > div,
     .info-list > div {
-        grid-template-columns: 1fr;
-        gap: 2px;
+        grid-template-columns: minmax(110px, 40%) minmax(0, 1fr);
+    }
+
+    .log-realtime-toggle {
+        margin-left: 0;
+    }
+
+    .log-search-count {
+        order: 1;
+    }
+
+    /* All the tabs fit without scrolling */
+    .nav-tabs {
+        display: flex;
+    }
+
+    .nav-tabs .nav-item,
+    .nav-tabs .nav-link {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .nav-tabs .nav-link {
+        width: 100%;
+        padding-right: var(--space-2);
+        padding-left: var(--space-2);
+    }
+
+    .nav-tabs .tab-icon {
+        display: none;
+    }
+
+    .modal-footer > .btn {
+        flex: 1 1 0;
     }
 
     .stat-card {
@@ -380,8 +431,8 @@
         padding: var(--space-2);
     }
 
-    .terminal-frame {
-        padding: var(--space-2);
+    #terminal-container {
+        inset: var(--space-2);
     }
 
     #self-hosting-frame-container {
@@ -420,7 +471,7 @@
 
 .policy-row .policy-key {
     margin-left: var(--space-2);
-    color: var(--text-muted);
+    color: var(--text-secondary);
     font-size: var(--text-xs);
     overflow-wrap: anywhere;
 }
@@ -433,5 +484,6 @@
     .policy-row {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-2);
+        padding: var(--space-3) var(--space-4);
     }
 }

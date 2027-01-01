@@ -24,17 +24,47 @@ function getToken() {
     return sessionStorage.getItem('mirotalk_admin_token') || '';
 }
 
+const LOGIN_ERRORS = {
+    403: 'Incorrect username or password.',
+    429: 'Too many login attempts. Please wait a few minutes and try again.',
+};
+
+/**
+ * Show an error in the login form, or clear it when there is no message.
+ * @param {string} [message=''] - The error to show.
+ * @param {HTMLElement[]} [fields=[]] - The fields to mark as invalid, the first one gets the focus.
+ */
+function setLoginError(message = '', fields = []) {
+    $('login-error-text').textContent = message;
+    $('login-error').classList.toggle('hidden', !message);
+    [$('user'), $('pass')].forEach((field) => {
+        const isInvalid = fields.includes(field);
+        field.classList.toggle('is-invalid', isInvalid);
+        field.setAttribute('aria-invalid', String(isInvalid));
+    });
+    if (fields[0]) fields[0].focus();
+}
+
 /**
  * Handle user login: authenticate, store token, and load app.
  */
 async function login() {
+    const button = $('login-btn');
+    if (button.disabled) return;
+    const fields = [$('user'), $('pass')];
+    const [username, password] = fields.map((field) => field.value);
+    if (!username || !password) {
+        setLoginError(
+            'Please enter both username and password.',
+            fields.filter((field) => !field.value)
+        );
+        return;
+    }
+    setLoginError();
+    button.disabled = true;
+    const buttonContent = button.innerHTML;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in…';
     try {
-        const username = $('user').value;
-        const password = $('pass').value;
-        if (!username || !password) {
-            showToast('Please enter both username and password', 'danger');
-            return;
-        }
         const data = await apiRequest('/admin/api/login', {
             method: 'POST',
             body: { username, password },
@@ -49,7 +79,14 @@ async function login() {
             throw new Error('Invalid credentials');
         }
     } catch (error) {
-        handleError(error, 'Login failed. Please check your credentials.');
+        console.error(error);
+        setLoginError(
+            LOGIN_ERRORS[error.status] || 'Login failed. Please check your connection and try again.',
+            error.status === 403 ? [$('pass'), $('user')] : []
+        );
+    } finally {
+        button.disabled = false;
+        button.innerHTML = buttonContent;
     }
 }
 
@@ -82,8 +119,13 @@ async function showDefaultSection() {
  * Logout the user, clear token, and reload the page.
  */
 async function logout() {
-    if (!(await showConfirmModal('Are you sure you want to logout?', { title: 'Log out', confirmText: 'Log out' })))
+    const hasUnsavedChanges = window.Dashboard.hasUnsavedChanges();
+    const message = hasUnsavedChanges
+        ? 'You have unsaved changes in this page. They will be lost if you log out.'
+        : 'Are you sure you want to logout?';
+    if (!(await showConfirmModal(message, { title: 'Log out', confirmText: 'Log out', danger: hasUnsavedChanges })))
         return;
+    window.Dashboard.allowUnload();
     setToken('');
     location.reload();
 }

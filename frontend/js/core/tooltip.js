@@ -63,7 +63,8 @@
             trigger: 'hover',
             container: 'body',
             delay: { show: 120, hide: 0 },
-            placement: (instance, tip, el) => (el.closest('#sidebar') ? 'right' : 'top'),
+            // Bootstrap 5.3.7+ passes the instance as `this` instead of the first argument: the element is always last
+            placement: (...args) => (args.at(-1).closest('#sidebar') ? 'right' : 'top'),
             fallbackPlacements: ['top', 'bottom', 'right', 'left'],
         });
     }

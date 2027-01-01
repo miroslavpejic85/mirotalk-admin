@@ -33,15 +33,19 @@ async function apiRequest(url, { method = 'GET', body = null, headers = {} } = {
     if (body) opts.body = JSON.stringify(body);
     const res = await fetch(url, opts);
 
-    // Handle token/session expiration
-    if (res.status === 403) {
+    // Handle token/session expiration (without a token, a 403 is a failed login)
+    if (res.status === 403 && token) {
         showToast('Session expired. Please log in again.', 'danger');
         setToken('');
         window.location.reload();
         throw new Error('Token expired');
     }
 
-    if (!res.ok) throw new Error(`${method} ${url} failed: ${res.status} ${res.statusText}`);
+    if (!res.ok) {
+        const error = new Error(`${method} ${url} failed: ${res.status} ${res.statusText}`);
+        error.status = res.status;
+        throw error;
+    }
     return res.headers.get('content-type')?.includes('application/json') ? res.json() : res.text();
 }
 

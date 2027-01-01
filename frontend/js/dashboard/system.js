@@ -30,11 +30,10 @@
                 $('sys-time').textContent = info.system.time;
                 $('sys-uptime').textContent = info.system.uptime;
                 if (info.system.load) {
-                    const loadText = info.system.load
-                        .replace('1min=', 'Last 1 min: ')
-                        .replace(', 5min=', ' | 5 min: ')
-                        .replace(', 15min=', ' | 15 min: ');
-                    $('sys-load').textContent = loadText;
+                    [1, 5, 15].forEach((minutes) => {
+                        const match = info.system.load.match(new RegExp(`\\b${minutes}min=([^,\\s]+)`));
+                        $(`sys-load-${minutes}`).textContent = match ? match[1] : 'n/a';
+                    });
                 }
             }
             if (info.disk) {
@@ -63,6 +62,7 @@
 
                     const internalCell = document.createElement('td');
                     const badge = document.createElement('span');
+                    badge.className = addr.internal ? 'badge bg-secondary' : 'badge bg-primary';
                     badge.textContent = addr.internal ? 'Yes' : 'No';
                     internalCell.appendChild(badge);
                     row.appendChild(internalCell);

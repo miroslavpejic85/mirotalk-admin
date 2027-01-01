@@ -118,12 +118,18 @@
         return changes;
     }
 
+    // Unlike getChanges, ignores the unknown values to fix: the user didn't touch them
+    function hasUserChanges() {
+        return policies.some(({ key, value }) => $(`policy-${key}`).value !== value);
+    }
+
     function updatePolicySummary() {
         const locked = policies.filter(({ key }) => $(`policy-${key}`).value !== 'host').length;
         $('policy-summary').textContent = locked
             ? `${locked} of ${policies.length} features locked for the hosts`
             : 'Hosts decide everything in their rooms';
         $('policy-save-btn').disabled = Object.keys(getChanges()).length === 0;
+        window.Dashboard.refreshUnsavedBadge('policy');
         $('policy-reset-btn').disabled = locked === 0;
     }
 
@@ -217,6 +223,7 @@
     }
 
     window.Dashboard = window.Dashboard || {};
+    window.Dashboard.trackUnsavedChanges('policy', hasUserChanges);
     window.Dashboard.loadPolicy = loadPolicy;
     window.Dashboard.savePolicy = savePolicy;
     window.Dashboard.resetPolicy = resetPolicy;

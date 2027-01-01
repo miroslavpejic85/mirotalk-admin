@@ -5,6 +5,7 @@
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    min-height: 100dvh;
     background: var(--bg-body);
 }
 
@@ -12,6 +13,7 @@
     display: flex;
     flex: 1 1 auto;
     min-height: 100vh;
+    min-height: 100dvh;
     padding-top: var(--header-height);
 }
 
@@ -23,13 +25,13 @@
     top: 0;
     right: 0;
     left: 0;
-    z-index: 1060;
+    z-index: 1030; /* below the Bootstrap modal backdrop (1050) */
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
     height: var(--header-height);
-    padding: 0 var(--space-4) 0 var(--space-3);
+    padding: 0 calc(var(--space-4) + var(--safe-right)) 0 calc(var(--space-3) + var(--safe-left));
     border-bottom: 1px solid var(--border-color);
     background: var(--bg-header);
     backdrop-filter: saturate(180%) blur(10px);
@@ -127,20 +129,24 @@
 }
 
 .dashboard-header .btn-icon {
-    width: 36px;
-    min-width: 36px;
-    min-height: 36px;
+    width: var(--icon-btn-size);
+    min-width: var(--icon-btn-size);
+    min-height: var(--icon-btn-size);
 }
 
 /* =====================================================================
    MAIN CONTENT
    ===================================================================== */
 #content {
+    display: flex;
     flex: 1 1 auto;
+    flex-direction: column;
     width: 100%;
     min-width: 0;
     margin-left: var(--sidebar-width);
     padding: var(--content-padding);
+    padding-right: calc(var(--content-padding) + var(--safe-right));
+    padding-bottom: calc(var(--content-padding) + var(--safe-bottom));
     background: var(--bg-body);
     transition: margin-left var(--transition-slow);
 }
@@ -150,9 +156,20 @@
 }
 
 #content > div {
+    width: 100%;
     max-width: 1600px;
     margin-right: auto;
     margin-left: auto;
+}
+
+/* Sections whose main tool (editor, console, terminal, frame) takes the height left in the viewport */
+#content > .section-fill,
+.section-fill > .section-card,
+.section-fill > .section-card > .card-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
 }
 
 /* =====================================================================
@@ -175,10 +192,16 @@
 
     #content {
         margin-left: 0;
+        padding-left: calc(var(--content-padding) + var(--safe-left));
     }
 
+    /* Hidden visually only: it names the select */
     .project-select-label {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
     }
 
     .header-divider {
@@ -193,8 +216,12 @@
     }
 
     .dashboard-header {
-        gap: var(--space-2);
-        padding: 0 var(--space-2);
+        gap: var(--space-1);
+        padding: 0 calc(var(--space-2) + var(--safe-right)) 0 calc(var(--space-2) + var(--safe-left));
+    }
+
+    .header-end {
+        gap: 0;
     }
 
     .brand-name,
@@ -203,7 +230,14 @@
     }
 
     #project-select {
+        width: 100%;
         min-width: 0;
-        max-width: 46vw;
+        max-width: 200px;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .brand {
+        display: none;
     }
 }

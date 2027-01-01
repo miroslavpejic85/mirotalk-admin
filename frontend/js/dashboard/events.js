@@ -9,6 +9,10 @@
 (function () {
     'use strict';
 
+    async function reloadUnlessUnsaved(load) {
+        if (await window.Dashboard.confirmDiscardChanges()) await load();
+    }
+
     /**
      * Bind all dashboard UI event listeners.
      * This function attaches event handlers to buttons, menu items, and controls
@@ -53,62 +57,62 @@
             {
                 type: 'click',
                 id: 'menu-projects',
-                handler: () => window.Dashboard.showSection('projects'),
+                handler: () => window.Dashboard.navigateTo('projects'),
             },
             {
                 type: 'click',
                 id: 'menu-system',
-                handler: () => window.Dashboard.showSection('system'),
+                handler: () => window.Dashboard.navigateTo('system'),
             },
             {
                 type: 'click',
                 id: 'menu-server',
-                handler: () => window.Dashboard.showSection('server'),
+                handler: () => window.Dashboard.navigateTo('server'),
             },
             {
                 type: 'click',
                 id: 'menu-status',
-                handler: () => window.Dashboard.showSection('status'),
+                handler: () => window.Dashboard.navigateTo('status'),
             },
             {
                 type: 'click',
                 id: 'menu-env',
-                handler: () => window.Dashboard.showSection('env'),
+                handler: () => window.Dashboard.navigateTo('env'),
             },
             {
                 type: 'click',
                 id: 'menu-policy',
-                handler: () => window.Dashboard.showSection('policy'),
+                handler: () => window.Dashboard.navigateTo('policy'),
             },
             {
                 type: 'click',
                 id: 'menu-config',
-                handler: () => window.Dashboard.showSection('config'),
+                handler: () => window.Dashboard.navigateTo('config'),
             },
             {
                 type: 'click',
                 id: 'menu-logs',
-                handler: () => window.Dashboard.showSection('logs'),
+                handler: () => window.Dashboard.navigateTo('logs'),
             },
             {
                 type: 'click',
                 id: 'menu-instance',
-                handler: () => window.Dashboard.showSection('instance'),
+                handler: () => window.Dashboard.navigateTo('instance'),
             },
             {
                 type: 'click',
                 id: 'menu-installations',
-                handler: () => window.Dashboard.showSection('installations'),
+                handler: () => window.Dashboard.navigateTo('installations'),
             },
             {
                 type: 'click',
                 id: 'menu-terminal',
-                handler: () => window.Dashboard.showSection('terminal'),
+                handler: () => window.Dashboard.navigateTo('terminal'),
             },
             {
                 type: 'click',
                 id: 'menu-self-hosting',
-                handler: () => window.Dashboard.showSection('self-hosting'),
+                handler: () => window.Dashboard.navigateTo('self-hosting'),
             },
             {
                 type: 'click',
@@ -133,7 +137,7 @@
             {
                 type: 'click',
                 id: 'env-reload-btn',
-                handler: window.Dashboard.loadEnv,
+                handler: () => reloadUnlessUnsaved(window.Dashboard.loadEnv),
             },
             {
                 type: 'click',
@@ -149,7 +153,7 @@
             {
                 type: 'click',
                 id: 'policy-reload-btn',
-                handler: window.Dashboard.loadPolicy,
+                handler: () => reloadUnlessUnsaved(window.Dashboard.loadPolicy),
             },
             {
                 type: 'click',
@@ -164,7 +168,7 @@
             {
                 type: 'click',
                 id: 'config-reload-btn',
-                handler: window.Dashboard.loadConfig,
+                handler: () => reloadUnlessUnsaved(window.Dashboard.loadConfig),
             },
             {
                 type: 'click',
@@ -194,14 +198,14 @@
             {
                 type: 'click',
                 id: 'log-search-btn',
-                handler: window.Dashboard.searchLogs,
+                handler: () => window.Dashboard.searchLogs(),
             },
             {
                 type: 'change',
                 id: 'auto-log-switch',
                 handler: window.Dashboard.toggleAutoLogs,
             },
-            { type: 'input', id: 'log-search', handler: window.Dashboard.searchLogs },
+            { type: 'input', id: 'log-search', handler: () => window.Dashboard.searchLogs() },
             {
                 type: 'click',
                 id: 'check-version-btn',

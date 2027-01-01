@@ -17,9 +17,9 @@
         showLoader();
         try {
             const json = await apiGetConfig();
-            window.Dashboard.setEditorValue(window.Dashboard.configEditor, json.content);
+            window.Dashboard.loadEditorValue(window.Dashboard.configEditor, json.content);
         } catch (error) {
-            window.Dashboard.setEditorValue(window.Dashboard.configEditor, '');
+            window.Dashboard.loadEditorValue(window.Dashboard.configEditor, '');
             handleError(error, 'Failed to load configuration. Please try again.');
         } finally {
             hideLoader();
@@ -34,7 +34,9 @@
         try {
             const configContent = window.Dashboard.configEditor.getValue();
             if (!validateConfig()) throw new Error('Invalid Config file');
+            const generation = window.Dashboard.configEditor.changeGeneration(true);
             await apiSaveConfig(configContent);
+            window.Dashboard.markEditorSaved(window.Dashboard.configEditor, generation);
             showConfigWarningAlert();
             showToast('Configuration saved successfully');
             window.Dashboard.restartInstance();

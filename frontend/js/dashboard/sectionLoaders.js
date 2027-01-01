@@ -36,4 +36,12 @@
         if (sectionId === 'config' && window.Dashboard.configEditor) window.Dashboard.configEditor.refresh();
         if (sectionId === 'env' && window.Dashboard.envEditor) window.Dashboard.envEditor.refresh();
     };
+
+    /**
+     * Show a section chosen by the user, asking first if there are unsaved changes to lose.
+     * @param {string} sectionId - The section to display and load.
+     */
+    window.Dashboard.navigateTo = async function (sectionId) {
+        if (await window.Dashboard.confirmDiscardChanges()) window.Dashboard.showSection(sectionId);
+    };
 })();

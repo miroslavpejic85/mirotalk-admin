@@ -44,7 +44,7 @@
     --bs-btn-padding-x: 0.625rem;
     --bs-btn-padding-y: 0.25rem;
     --bs-btn-font-size: var(--text-sm);
-    min-height: 32px;
+    min-height: var(--control-height-sm);
 }
 
 .btn-primary {
@@ -244,7 +244,7 @@
 
 .form-control-sm,
 .form-select-sm {
-    min-height: 32px;
+    min-height: var(--control-height-sm);
     padding-top: 0.25rem;
     padding-bottom: 0.25rem;
     font-size: var(--text-sm);
@@ -291,6 +291,15 @@
 
 .input-group > .form-control {
     box-shadow: none;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(var(--danger-rgb), 0.25);
 }
 
 /* Text field with an inline leading icon */
@@ -354,7 +363,13 @@
     min-width: 0;
 }
 
-.section-heading h4,
+.section-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+}
+
 .section-title {
     margin: 0;
     color: var(--text-heading);
@@ -712,6 +727,7 @@
     align-items: center;
     gap: var(--space-2);
     margin: 0;
+    min-height: var(--control-height-sm);
     padding: 6px 14px;
     border: 0;
     border-radius: calc(var(--radius-md) - 2px);
@@ -736,6 +752,10 @@
     color: var(--text-heading);
     font-weight: 600;
     box-shadow: var(--shadow-sm);
+}
+
+[data-theme='dark'] .nav-tabs .nav-link.active {
+    background: var(--bg-hover);
 }
 
 .nav-tabs .nav-link.active .tab-icon {
@@ -798,6 +818,7 @@ pre {
 }
 
 .console {
+    position: relative; /* offset parent of the search matches */
     width: 100%;
     margin: 0;
     padding: var(--space-4);

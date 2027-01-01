@@ -10,6 +10,18 @@
 (function () {
     'use strict';
 
+    const STATUS_VARIANTS = {
+        running: 'is-success',
+        online: 'is-success',
+        restarting: 'is-warning',
+        launching: 'is-warning',
+        paused: 'is-warning',
+        exited: 'is-danger',
+        dead: 'is-danger',
+        stopped: 'is-danger',
+        errored: 'is-danger',
+    };
+
     /**
      * Load the current backend instance status and update the UI.
      */
@@ -19,6 +31,8 @@
             const json = await apiGetStatus();
             $('uptime').innerText = json.uptime;
             $('status').innerText = json.status;
+            const variant = STATUS_VARIANTS[String(json.status).toLowerCase()] || '';
+            $('status-icon').className = `icon-chip ${variant}`.trim();
             $('started').innerText = json.startedAt;
             $('finished').innerText = json.finishedAt;
         } catch (error) {

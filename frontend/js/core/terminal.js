@@ -2,7 +2,11 @@
 
 class DashboardTerminal {
     constructor(container, socket, token) {
-        this.term = new Terminal({ theme: { background: '#0d1117' } });
+        this.term = new Terminal({
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace',
+            fontSize: 14,
+            theme: { background: '#0d1117' },
+        });
         this.fitAddon = new window.FitAddon.FitAddon();
         this.term.loadAddon(this.fitAddon);
         this.term.open(container);

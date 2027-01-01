@@ -16,9 +16,9 @@
         showLoader();
         try {
             const json = await apiGetEnv();
-            window.Dashboard.setEditorValue(window.Dashboard.envEditor, json.content);
+            window.Dashboard.loadEditorValue(window.Dashboard.envEditor, json.content);
         } catch (error) {
-            window.Dashboard.setEditorValue(window.Dashboard.envEditor, '');
+            window.Dashboard.loadEditorValue(window.Dashboard.envEditor, '');
             handleError(error, 'Failed to load environment. Please try again.');
         } finally {
             hideLoader();
@@ -33,7 +33,9 @@
         try {
             const envContent = window.Dashboard.envEditor.getValue();
             if (!validateEnv()) throw new Error('Invalid env file');
+            const generation = window.Dashboard.envEditor.changeGeneration(true);
             await apiSaveEnv(envContent);
+            window.Dashboard.markEditorSaved(window.Dashboard.envEditor, generation);
             showConfigEnvWarningAlert();
             showToast('Environment saved successfully');
             window.Dashboard.restartInstance();
