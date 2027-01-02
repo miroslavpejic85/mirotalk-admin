@@ -45,12 +45,39 @@ function getInstallationMarkers() {
     };
 }
 
+// MiroTalk WEB keeps its data in MongoDB. The backup holds emails and password hashes: readable by its owner only.
+// A database outside the default container (e.g. MongoDB Atlas) has to be backed up by its owner.
+const WEB_MONGO_CONTAINER = 'mirotalkmongodb';
+const webBackupStep = `if docker ps -a --format '{{.Names}}' | grep -qx ${WEB_MONGO_CONTAINER}; then
+    (umask 077 && docker exec ${WEB_MONGO_CONTAINER} sh -c 'mongodump -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --db "$MONGO_INITDB_DATABASE" --archive --gzip' > backup-new.gz) &&
+    mv backup-new.gz backup.gz && echo 'Database saved to backup.gz'
+else
+    echo 'No ${WEB_MONGO_CONTAINER} container: the database was not backed up'
+fi`;
+
+// Steps to run in the app folder before anything changes: if one fails, the update stops there.
+const dockerBeforeUpdateSteps = {
+    mirotalkwebrtc: [webBackupStep],
+};
+
+// Steps to run once the new code and packages are in place, before the restart.
+const pm2BeforeRestartSteps = {
+    mirotalkwebrtc: ['npm run migrate'],
+};
+
 const pm2Commands = {
     restart: (cfg) => `pm2 restart ${cfg.APP_NAME}`,
     logs: (cfg) => `pm2 logs ${cfg.APP_NAME} --lines ${LOGS_CHUNK_SIZE} --nostream`,
     realTimeLogs: (cfg) => `pm2 logs ${cfg.APP_NAME} --lines ${REALTIME_LOGS_CHUNK_SIZE}`,
     status: (cfg) => `pm2 show ${cfg.APP_NAME}`,
-    update: (cfg) => [`cd ${cfg.APP_DEFAULTS.dir}`, 'git pull', 'npm ci', `pm2 restart ${cfg.APP_NAME}`].join(' && '),
+    update: (cfg) =>
+        [
+            `cd ${cfg.APP_DEFAULTS.dir}`,
+            'git pull',
+            'npm ci',
+            ...(pm2BeforeRestartSteps[cfg.APP_NAME] || []),
+            `pm2 restart ${cfg.APP_NAME}`,
+        ].join(' && '),
 };
 
 const defaultDockerUpdateSteps = [
@@ -60,8 +87,15 @@ const defaultDockerUpdateSteps = [
     'docker-compose up -d',
 ];
 
-// Apps whose images are built locally from the repo need a rebuild instead of a plain pull.
 const dockerUpdateSteps = {
+    // Only the app image: a new major MongoDB version may not start on the existing data.
+    mirotalkwebrtc: [
+        'docker-compose pull mirotalkwebrtc',
+        'docker-compose up -d',
+        'docker image prune -f',
+        'docker-compose exec -T mirotalkwebrtc npm run migrate',
+    ],
+    // Its images are built locally from the repo: they need a rebuild instead of a plain pull.
     'mirotalk-lk': [
         'docker compose pull --ignore-buildable',
         'docker compose build --pull',
@@ -78,6 +112,7 @@ const dockerCommands = {
     update: (cfg) =>
         [
             `cd ${cfg.APP_DEFAULTS.dir}`,
+            ...(dockerBeforeUpdateSteps[cfg.APP_NAME] || []),
             'git pull',
             ...(dockerUpdateSteps[cfg.APP_NAME] || defaultDockerUpdateSteps),
         ].join(' && '),
